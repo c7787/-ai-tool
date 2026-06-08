@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 工具集 - 发现最好用的 AI 工具</title>
+<meta name="description" content="AI工具导航，整理AI对话、AI绘画、AI视频、AI编程、AI办公等AI工具官网入口。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='28' font-size='28'>🤖</text></svg>">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #f8f9fb;
+  --sidebar-bg: #fff;
+  --card-bg: #fff;
+  --text: #1a1a2e;
+  --text-secondary: #6b7280;
+  --border: #e5e7eb;
+  --accent: #4f46e5;
+  --accent-light: #eef2ff;
+  --hover-bg: #f3f4f6;
+  --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.06);
+  --radius: 8px;
+  --sidebar-width: 220px;
+}
+
+.dark {
+  --bg: #111318;
+  --sidebar-bg: #181a20;
+  --card-bg: #1c1e26;
+  --text: #e5e7eb;
+  --text-secondary: #9ca3af;
+  --border: #2d3039;
+  --accent: #818cf8;
+  --accent-light: #1e1b4b;
+  --hover-bg: #23252e;
+  --shadow: 0 1px 3px rgba(0,0,0,.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,.3);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  transition: background .2s, color .2s;
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-width);
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 100;
+  transition: transform .25s;
+}
+
+.sidebar-header {
+  padding: 20px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+
+.sidebar-header .logo-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; font-size: 16px; flex-shrink: 0; }
+.sidebar-header .logo-text { font-size: 18px; font-weight: 700; color: var(--text); }
+
+.sidebar-nav { flex: 1; overflow-y: auto; padding: 8px 0; }
+.sidebar-nav .nav-section { padding: 0 12px; }
+
+.nav-section-title {
+  font-size: 11px; font-weight: 600; color: var(--text-secondary);
+  text-transform: uppercase; letter-spacing: .5px;
+  padding: 12px 8px 6px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 12px; border-radius: 6px;
+  cursor: pointer; font-size: 14px; color: var(--text);
+  transition: background .15s; text-decoration: none;
+  margin-bottom: 2px;
+}
+.nav-item:hover { background: var(--hover-bg); }
+.nav-item.active { background: var(--accent-light); color: var(--accent); font-weight: 600; }
+.nav-item .nav-icon { width: 18px; height: 18px; flex-shrink: 0; opacity: .7; }
+.nav-item.active .nav-icon { opacity: 1; }
+
+.sidebar-footer {
+  padding: 12px 16px; border-top: 1px solid var(--border);
+  font-size: 12px; color: var(--text-secondary);
+}
+
+/* Main */
+.main {
+  margin-left: var(--sidebar-width);
+  min-height: 100vh; display: flex; flex-direction: column;
+}
+
+/* Top bar */
+.topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; align-items: center; gap: 16px;
+  transition: background .2s;
+}
+
+.search-wrap {
+  flex: 1; max-width: 480px; position: relative;
+}
+.search-wrap input {
+  width: 100%; padding: 10px 40px 10px 16px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: var(--card-bg); color: var(--text);
+  font-size: 14px; outline: none; transition: border-color .2s;
+}
+.search-wrap input:focus { border-color: var(--accent); }
+.search-wrap .search-icon {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--text-secondary); width: 18px; height: 18px;
+}
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.btn-icon {
+  width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--card-bg);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  color: var(--text-secondary); transition: all .15s;
+}
+.btn-icon:hover { background: var(--hover-bg); color: var(--text); }
+.btn-icon svg { width: 18px; height: 18px; }
+
+/* Content */
+.content { flex: 1; padding: 24px; }
+
+/* Category tabs */
+.cat-tabs {
+  display: flex; gap: 4px; flex-wrap: wrap;
+  padding: 4px; background: var(--card-bg); border-radius: 10px;
+  border: 1px solid var(--border); margin-bottom: 24px;
+}
+.cat-tab {
+  padding: 8px 16px; border-radius: 7px; font-size: 13px;
+  cursor: pointer; color: var(--text-secondary); white-space: nowrap;
+  transition: all .15s; border: none; background: none; font-family: inherit;
+}
+.cat-tab:hover { color: var(--text); background: var(--hover-bg); }
+.cat-tab.active { background: var(--accent); color: #fff; font-weight: 500; }
+
+/* Section header */
+.section-header { margin-bottom: 16px; }
+.section-header h2 { font-size: 18px; font-weight: 600; }
+.section-header p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+/* Cards grid */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.tool-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px;
+  display: flex; align-items: flex-start; gap: 12px;
+  transition: box-shadow .2s, border-color .2s;
+  cursor: pointer; text-decoration: none; color: inherit;
+  position: relative;
+}
+.tool-card:hover {
+  box-shadow: var(--shadow-md); border-color: var(--accent);
+}
+
+.tool-card-avatar {
+  width: 40px; height: 40px; border-radius: 10px;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 18px; font-weight: 700; color: #fff;
+}
+
+.tool-card-info { flex: 1; min-width: 0; }
+.tool-card-name { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.tool-card-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+.tool-card-arrow {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  color: var(--text-secondary); opacity: 0;
+  transition: opacity .2s; width: 16px; height: 16px;
+}
+.tool-card:hover .tool-card-arrow { opacity: .6; }
+
+/* Badge */
+.tool-card-badge {
+  position: absolute; top: -1px; right: -1px;
+  font-size: 10px; padding: 2px 8px;
+  border-radius: 0 8px 0 8px;
+  background: var(--accent); color: #fff; font-weight: 600;
+}
+
+/* Empty state */
+.empty-state { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+.empty-state svg { width: 48px; height: 48px; margin-bottom: 12px; opacity: .4; }
+.empty-state p { font-size: 14px; }
+
+/* Stats */
+.stats-row { display: flex; gap: 12px; margin-bottom: 24px; }
+.stat-card {
+  background: var(--card-bg); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 20px;
+  display: flex; align-items: center; gap: 12px; flex: 1;
+}
+.stat-card .stat-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+.stat-card .stat-value { font-size: 22px; font-weight: 700; }
+.stat-card .stat-label { font-size: 12px; color: var(--text-secondary); }
+
+/* Footer */
+.footer {
+  border-top: 1px solid var(--border); padding: 20px 24px;
+  text-align: center; font-size: 12px; color: var(--text-secondary);
+}
+.footer a { color: var(--accent); text-decoration: none; }
+
+/* Mobile sidebar toggle */
+.menu-toggle {
+  display: none; width: 36px; height: 36px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--card-bg);
+  cursor: pointer; align-items: center; justify-content: center;
+  color: var(--text);
+}
+.menu-toggle svg { width: 18px; height: 18px; }
+
+/* Overlay */
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); z-index: 99; }
+
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.show { display: block; }
+  .main { margin-left: 0; }
+  .menu-toggle { display: flex; }
+  .topbar { padding: 12px 16px; }
+  .content { padding: 16px; }
+  .cards-grid { grid-template-columns: 1fr; }
+  .cat-tabs { overflow-x: auto; flex-wrap: nowrap; -webkit-overflow-scrolling: touch; }
+  .cat-tab { flex-shrink: 0; }
+  .stats-row { flex-direction: column; }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- Sidebar overlay -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo-icon">AI</div>
+    <span class="logo-text">AI 工具集</span>
+  </div>
+  <nav class="sidebar-nav" id="sidebarNav"></nav>
+  <div class="sidebar-footer">&copy; 2026 AI 工具集</div>
+</aside>
+
+<!-- Main -->
+<div class="main">
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle" aria-label="菜单">
+      <i data-lucide="menu"></i>
+    </button>
+    <div class="search-wrap">
+      <input type="text" id="searchInput" placeholder="搜索 AI 工具...">
+      <i data-lucide="search" class="search-icon"></i>
+    </div>
+    <div class="topbar-actions">
+      <a href="https://github.com" target="_blank" class="btn-icon" title="GitHub">
+        <i data-lucide="github"></i>
+      </a>
+      <button id="themeToggle" class="btn-icon" title="切换主题">
+        <i data-lucide="moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <main class="content">
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow"></div>
+
+    <!-- Category tabs -->
+    <div class="cat-tabs" id="catTabs"></div>
+
+    <!-- Tools grid -->
+    <div id="toolsContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <p>AI 工具集 &mdash; 发现和使用最好用的 AI 工具 &nbsp;|&nbsp; <a href="#" onclick="alert('感谢使用 AI 工具集！')">关于本站</a></p>
+  </footer>
+</div>
+
+<script>
+// ===== DATA =====
+const categories = [
+  { id: 'chat', name: 'AI 对话 / 写作', icon: 'message-square' },
+  { id: 'image', name: 'AI 绘画 / 图像', icon: 'image' },
+  { id: 'video', name: 'AI 视频', icon: 'video' },
+  { id: 'audio', name: 'AI 音频 / 音乐', icon: 'music' },
+  { id: 'code', name: 'AI 编程 / 工具', icon: 'code-2' },
+  { id: 'search', name: 'AI 搜索 / 知识', icon: 'search' },
+  { id: 'office', name: 'AI 办公 / 效率', icon: 'briefcase' },
+  { id: 'model', name: 'AI 模型 / 数据', icon: 'database' },
+  { id: 'design', name: 'AI 设计 / 创意', icon: 'palette' },
+  { id: 'agent', name: 'AI Agent / 自动化', icon: 'bot' },
+];
+
+const avatarColors = [
+  '#4f46e5','#7c3aed','#db2777','#ea580c','#16a34a',
+  '#0891b2','#2563eb','#9333ea','#c026d3','#dc2626',
+  '#65a30d','#0d9488','#1d4ed8','#a21caf','#b45309',
+];
+
+function avatarColor(name) {
+  let hash = 0;
+  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  return avatarColors[Math.abs(hash) % avatarColors.length];
+}
+
+const tools = [
+  // AI 对话/写作
+  { id:1, cat:'chat', name:'ChatGPT', desc:'OpenAI 推出的对话式 AI 助手，支持多轮对话、代码编写、内容创作。', url:'https://chat.openai.com', hot:true },
+  { id:2, cat:'chat', name:'Claude', desc:'Anthropic 开发的 AI 助手，擅长长文本理解和安全对话。', url:'https://claude.ai', hot:true },
+  { id:3, cat:'chat', name:'文心一言', desc:'百度推出的知识增强大语言模型，中文理解能力强。', url:'https://yiyan.baidu.com' },
+  { id:4, cat:'chat', name:'通义千问', desc:'阿里云推出的超大规模语言模型，支持多模态交互。', url:'https://tongyi.aliyun.com' },
+  { id:5, cat:'chat', name:'Kimi', desc:'月之暗面推出的长文本 AI 助手，支持200万字上下文。', url:'https://kimi.moonshot.cn', hot:true },
+  { id:6, cat:'chat', name:'DeepSeek', desc:'深度求索推出的开源大模型，性能强劲且免费使用。', url:'https://chat.deepseek.com', hot:true },
+  { id:7, cat:'chat', name:'豆包', desc:'字节跳动推出的 AI 对话助手，集成多种实用功能。', url:'https://www.doubao.com' },
+  { id:8, cat:'chat', name:'Gemini', desc:'Google 推出的多模态 AI 模型，深度整合 Google 生态。', url:'https://gemini.google.com' },
+  { id:9, cat:'chat', name:'Perplexity', desc:'AI 搜索引擎，结合实时搜索与对话式 AI 回答。', url:'https://www.perplexity.ai' },
+  { id:10, cat:'chat', name:'Copilot', desc:'微软推出的 AI 助手，深度集成 Office 和 Windows。', url:'https://copilot.microsoft.com' },
+  { id:11, cat:'chat', name:'Poe', desc:'Quora 推出的 AI 聚合平台，一站式使用多种 AI 模型。', url:'https://poe.com' },
+  { id:12, cat:'chat', name:'智谱清言', desc:'智谱 AI 推出的基于 GLM 大模型的智能对话助手。', url:'https://chatglm.cn' },
+
+  // AI 绘画/图像
+  { id:20, cat:'image', name:'Midjourney', desc:'最受欢迎的 AI 绘画工具，艺术风格独特、画质精美。', url:'https://www.midjourney.com', hot:true },
+  { id:21, cat:'image', name:'Stable Diffusion', desc:'开源 AI 绘画模型，可本地部署，社区生态丰富。', url:'https://stability.ai' },
+  { id:22, cat:'image', name:'DALL-E 3', desc:'OpenAI 推出的 AI 图像生成模型，文本理解精准。', url:'https://openai.com/dall-e-3' },
+  { id:23, cat:'image', name:'即梦', desc:'字节跳动推出的 AI 图像与视频创作平台。', url:'https://jimeng.jianying.com' },
+  { id:24, cat:'image', name:'可灵', desc:'快手推出的 AI 图像与视频生成工具。', url:'https://kling.kuaishou.com' },
+  { id:25, cat:'image', name:'Leonardo.ai', desc:'面向游戏和创意设计的 AI 图像生成平台。', url:'https://leonardo.ai' },
+  { id:26, cat:'image', name:'Remove.bg', desc:'AI 一键抠图工具，5秒去除图片背景。', url:'https://www.remove.bg' },
+  { id:27, cat:'image', name:'Canva', desc:'在线设计平台，内置 AI 图像生成和编辑功能。', url:'https://www.canva.com' },
+
+  // AI 视频
+  { id:30, cat:'video', name:'Sora', desc:'OpenAI 推出的文本生成视频模型，画质惊人。', url:'https://sora.com', hot:true },
+  { id:31, cat:'video', name:'Runway', desc:'专业级 AI 视频编辑与生成平台，影视行业广泛使用。', url:'https://runwayml.com' },
+  { id:32, cat:'video', name:'Pika', desc:'简单易用的 AI 视频生成工具，支持多种风格。', url:'https://pika.art' },
+  { id:33, cat:'video', name:'HeyGen', desc:'AI 数字人视频生成平台，支持多语言口型同步。', url:'https://www.heygen.com' },
+  { id:34, cat:'video', name:'剪映', desc:'字节跳动旗下的视频编辑工具，内置丰富 AI 功能。', url:'https://www.jianying.com' },
+  { id:35, cat:'video', name:'CapCut', desc:'剪映国际版，TikTok 官方推荐视频编辑工具。', url:'https://www.capcut.com' },
+  { id:36, cat:'video', name:'Synthesia', desc:'AI 虚拟主播视频制作平台，支持140+语言。', url:'https://www.synthesia.io' },
+
+  // AI 音频/音乐
+  { id:40, cat:'audio', name:'Suno', desc:'AI 音乐生成工具，输入文字描述即可创作歌曲。', url:'https://suno.com', hot:true },
+  { id:41, cat:'audio', name:'ElevenLabs', desc:'最逼真的 AI 语音合成与克隆平台。', url:'https://elevenlabs.io' },
+  { id:42, cat:'audio', name:'Udio', desc:'AI 音乐生成器，由前 Google DeepMind 研究员打造。', url:'https://www.udio.com' },
+  { id:43, cat:'audio', name:'讯飞星火', desc:'科大讯飞推出的 AI 语音识别与合成服务。', url:'https://xinghuo.xfyun.cn' },
+  { id:44, cat:'audio', name:'Murf.ai', desc:'AI 配音工具，适合视频配音、播客和有声书。', url:'https://murf.ai' },
+  { id:45, cat:'audio', name:'Notta', desc:'AI 会议录音与实时转写工具，支持多语言。', url:'https://www.notta.ai' },
+
+  // AI 编程/工具
+  { id:50, cat:'code', name:'GitHub Copilot', desc:'GitHub 推出的 AI 编程助手，深度集成 IDE。', url:'https://github.com/features/copilot', hot:true },
+  { id:51, cat:'code', name:'Cursor', desc:'AI-first 代码编辑器，基于 VS Code，编程体验流畅。', url:'https://cursor.sh', hot:true },
+  { id:52, cat:'code', name:'Windsurf', desc:'Codeium 推出的 AI IDE，支持多文件智能编辑。', url:'https://codeium.com/windsurf' },
+  { id:53, cat:'code', name:'Trae', desc:'字节跳动推出的 AI IDE，中文编程体验优秀。', url:'https://www.trae.ai' },
+  { id:54, cat:'code', name:'Replit', desc:'在线协作编程平台，内置 Ghostwriter AI 助手。', url:'https://replit.com' },
+  { id:55, cat:'code', name:'Bolt.new', desc:'AI 驱动的全栈应用在线开发平台。', url:'https://bolt.new' },
+  { id:56, cat:'code', name:'v0.dev', desc:'Vercel 推出的 AI UI 生成工具，输入描述即出界面。', url:'https://v0.dev' },
+  { id:57, cat:'code', name:'Lovable', desc:'AI 全栈应用生成器，快速从想法到可运行产品。', url:'https://lovable.dev' },
+
+  // AI 搜索/知识
+  { id:60, cat:'search', name:'秘塔 AI 搜索', desc:'中文 AI 搜索引擎，无广告、直接给出答案。', url:'https://metaso.cn', hot:true },
+  { id:61, cat:'search', name:'天工 AI 搜索', desc:'昆仑万维推出的 AI 搜索引擎，支持多模态搜索。', url:'https://www.tiangong.cn' },
+  { id:62, cat:'search', name:'Devv', desc:'面向程序员的 AI 搜索引擎，代码答案精准。', url:'https://devv.ai' },
+  { id:63, cat:'search', name:'Consensus', desc:'AI 学术搜索引擎，基于论文数据提供答案。', url:'https://consensus.app' },
+  { id:64, cat:'search', name:'Phind', desc:'面向开发者的 AI 搜索引擎，技术问题回答出色。', url:'https://www.phind.com' },
+
+  // AI 办公/效率
+  { id:70, cat:'office', name:'Notion AI', desc:'Notion 内置 AI 写作与协作助手，提升文档效率。', url:'https://www.notion.so', hot:true },
+  { id:71, cat:'office', name:'Gamma', desc:'AI 驱动的演示文稿和文档创建工具。', url:'https://gamma.app' },
+  { id:72, cat:'office', name:'飞书智能伙伴', desc:'飞书内置 AI 助手，智能总结、写作、翻译。', url:'https://www.feishu.cn' },
+  { id:73, cat:'office', name:'钉钉 AI', desc:'钉钉内置 AI 能力，智能办公协同。', url:'https://www.dingtalk.com' },
+  { id:74, cat:'office', name:'Grammarly', desc:'AI 写作助手，语法检查、语气优化、改写建议。', url:'https://www.grammarly.com' },
+  { id:75, cat:'office', name:'Otter.ai', desc:'AI 会议记录工具，实时转录与摘要。', url:'https://otter.ai' },
+  { id:76, cat:'office', name:'Beautiful.ai', desc:'AI 演示文稿设计工具，自动排版优化。', url:'https://www.beautiful.ai' },
+
+  // AI 模型/数据
+  { id:80, cat:'model', name:'Hugging Face', desc:'最大的 AI 模型社区和开源平台。', url:'https://huggingface.co', hot:true },
+  { id:81, cat:'model', name:'硅基流动', desc:'一站式大模型 API 服务平台，按量付费。', url:'https://www.siliconflow.cn' },
+  { id:82, cat:'model', name:'Replicate', desc:'云端 AI 模型运行平台，数千模型一键部署。', url:'https://replicate.com' },
+  { id:83, cat:'model', name:'魔搭社区', desc:'阿里推出的 AI 模型开源社区，中文模型丰富。', url:'https://modelscope.cn' },
+  { id:84, cat:'model', name:'OpenRouter', desc:'统一的 LLM API 路由服务，一个 API 调用所有模型。', url:'https://openrouter.ai' },
+  { id:85, cat:'model', name:'Civitai', desc:'Stable Diffusion 模型和 LoRA 分享社区。', url:'https://civitai.com' },
+
+  // AI 设计/创意
+  { id:90, cat:'design', name:'Figma AI', desc:'Figma 内置 AI 设计功能，加速 UI/UX 设计流程。', url:'https://www.figma.com' },
+  { id:91, cat:'design', name:'Galileo AI', desc:'AI 界面设计工具，文本描述生成 UI 设计稿。', url:'https://www.usegalileo.ai' },
+  { id:92, cat:'design', name:'Uizard', desc:'AI 驱动的快速原型设计工具。', url:'https://uizard.io' },
+  { id:93, cat:'design', name:'Khroma', desc:'AI 配色方案生成器，训练你的色彩偏好。', url:'https://www.khroma.co' },
+  { id:94, cat:'design', name:'Stockimg.ai', desc:'AI 生成设计素材：logo、海报、书籍封面等。', url:'https://stockimg.ai' },
+
+  // AI Agent/自动化
+  { id:100, cat:'agent', name:'扣子 Coze', desc:'字节跳动推出的 AI Bot 开发平台，零代码构建。', url:'https://www.coze.cn', hot:true },
+  { id:101, cat:'agent', name:'Dify', desc:'开源 LLM 应用开发平台，快速构建 AI 应用。', url:'https://dify.ai' },
+  { id:102, cat:'agent', name:'AutoGPT', desc:'自主 AI Agent，可自动分解任务并执行。', url:'https://auto-gpt.ai' },
+  { id:103, cat:'agent', name:'Zapier AI', desc:'自动化工作流平台，AI 加持的工作流编排。', url:'https://zapier.com/ai' },
+  { id:104, cat:'agent', name:'Make', desc:'可视化自动化平台，连接上千款应用。', url:'https://www.make.com' },
+  { id:105, cat:'agent', name:'n8n', desc:'开源工作流自动化工具，可自托管部署。', url:'https://n8n.io' },
+  { id:106, cat:'agent', name:'Manus', desc:'通用 AI Agent，自主完成复杂任务。', url:'https://manus.im', hot:true },
+];
+
+// ===== STATE =====
+let activeCat = 'all';
+let searchQuery = '';
+
+// ===== RENDER =====
+function renderSidebar() {
+  const nav = document.getElementById('sidebarNav');
+  nav.innerHTML = `
+    <div class="nav-section">
+      <div class="nav-section-title">分类导航</div>
+      <a class="nav-item active" data-cat="all">
+        <i data-lucide="layers" class="nav-icon"></i> 全部工具
+      </a>
+      ${categories.map(c => `
+        <a class="nav-item" data-cat="${c.id}">
+          <i data-lucide="${c.icon}" class="nav-icon"></i> ${c.name}
+        </a>
+      `).join('')}
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+function renderStats() {
+  const filtered = getFilteredTools();
+  const catCount = new Set(filtered.map(t => t.cat)).size;
+  document.getElementById('statsRow').innerHTML = `
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#eef2ff;color:#4f46e5"><i data-lucide="bot"></i></div>
+      <div><div class="stat-value">${tools.length}</div><div class="stat-label">收录工具</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fef3c7;color:#d97706"><i data-lucide="grid"></i></div>
+      <div><div class="stat-value">${categories.length}</div><div class="stat-label">分类</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#fce7f3;color:#db2777"><i data-lucide="sparkles"></i></div>
+      <div><div class="stat-value">${tools.filter(t=>t.hot).length}</div><div class="stat-label">热门推荐</div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon" style="background:#d1fae5;color:#059669"><i data-lucide="filter"></i></div>
+      <div><div class="stat-value">${filtered.length}</div><div class="stat-label">当前筛选</div></div>
+    </div>
+  `;
+  lucide.createIcons();
+}
+
+function renderTabs() {
+  const tabs = document.getElementById('catTabs');
+  tabs.innerHTML = `
+    <button class="cat-tab ${activeCat === 'all' ? 'active' : ''}" data-cat="all">全部</button>
+    ${categories.map(c => `
+      <button class="cat-tab ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.name}</button>
+    `).join('')}
+  `;
+}
+
+function getFilteredTools() {
+  return tools.filter(t => {
+    const catMatch = activeCat === 'all' || t.cat === activeCat;
+    const searchMatch = !searchQuery || t.name.toLowerCase().includes(searchQuery.toLowerCase()) || t.desc.toLowerCase().includes(searchQuery.toLowerCase());
+    return catMatch && searchMatch;
+  });
+}
+
+function renderTools() {
+  const container = document.getElementById('toolsContainer');
+  const filtered = getFilteredTools();
+
+  if (filtered.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <i data-lucide="search-x"></i>
+        <p>没有找到匹配的工具，试试其他关键词</p>
+      </div>`;
+    lucide.createIcons();
+    return;
+  }
+
+  if (activeCat === 'all') {
+    // Group by category
+    const grouped = {};
+    filtered.forEach(t => {
+      if (!grouped[t.cat]) grouped[t.cat] = [];
+      grouped[t.cat].push(t);
+    });
+
+    container.innerHTML = Object.entries(grouped).map(([catId, catTools]) => {
+      const cat = categories.find(c => c.id === catId);
+      return `
+        <div class="section-header" style="margin-top:8px">
+          <h2>${cat ? cat.name : catId}</h2>
+          <p>共 ${catTools.length} 个工具</p>
+        </div>
+        <div class="cards-grid" style="margin-bottom:24px">
+          ${catTools.map(t => toolCard(t)).join('')}
+        </div>
+      `;
+    }).join('');
+  } else {
+    container.innerHTML = `
+      <div class="cards-grid">
+        ${filtered.map(t => toolCard(t)).join('')}
+      </div>`;
+  }
+
+  lucide.createIcons();
+}
+
+function toolCard(t) {
+  return `
+    <a href="${t.url}" target="_blank" rel="noopener" class="tool-card">
+      <div class="tool-card-avatar" style="background:${avatarColor(t.name)}">${t.name.charAt(0)}</div>
+      <div class="tool-card-info">
+        <div class="tool-card-name">${t.name}</div>
+        <div class="tool-card-desc">${t.desc}</div>
+      </div>
+      ${t.hot ? '<span class="tool-card-badge">热门</span>' : ''}
+      <i data-lucide="external-link" class="tool-card-arrow"></i>
+    </a>
+  `;
+}
+
+function updateAll() {
+  renderStats();
+  renderTabs();
+  renderTools();
+  updateSidebarActive();
+  lucide.createIcons();
+}
+
+function updateSidebarActive() {
+  document.querySelectorAll('#sidebarNav .nav-item').forEach(el => {
+    el.classList.toggle('active', el.dataset.cat === activeCat);
+  });
+}
+
+// ===== EVENTS =====
+document.getElementById('catTabs').addEventListener('click', e => {
+  const tab = e.target.closest('.cat-tab');
+  if (!tab) return;
+  activeCat = tab.dataset.cat;
+  updateAll();
+});
+
+document.getElementById('sidebarNav').addEventListener('click', e => {
+  const item = e.target.closest('.nav-item');
+  if (!item) return;
+  activeCat = item.dataset.cat;
+  updateAll();
+  // Close sidebar on mobile
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+});
+
+document.getElementById('searchInput').addEventListener('input', e => {
+  searchQuery = e.target.value.trim();
+  updateAll();
+});
+
+// Theme toggle
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = themeToggle.querySelector('i');
+themeToggle.addEventListener('click', () => {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  themeIcon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+  lucide.createIcons();
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+});
+
+// Mobile menu
+document.getElementById('menuToggle').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.add('open');
+  document.getElementById('sidebarOverlay').classList.add('show');
+});
+document.getElementById('sidebarOverlay').addEventListener('click', () => {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sidebarOverlay').classList.remove('show');
+});
+
+// Init
+(function init() {
+  if (localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.classList.add('dark');
+    themeIcon.setAttribute('data-lucide', 'sun');
+  }
+  renderSidebar();
+  updateAll();
+})();
+</script>
+</body>
+</html>
